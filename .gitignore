@@ -1,0 +1,18 @@
+# --- Secrets: never commit real credentials ---
+secrets.h
+credentials.h
+
+# --- Arduino build output ---
+build/
+output/
+*.elf
+*.hex
+*.bin
+*.map
+*.d
+*.o
+
+# --- OS cruft ---
+.DS_Store
+Thumbs.db
+desktop.ini
