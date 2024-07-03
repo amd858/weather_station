@@ -9,7 +9,7 @@
 #define temp_down_rc_button 5
 #define ac_on_off_rc_button 16
 #define ir_pin 4
-#define dip_switch_d 3
+#define dip_switch_d 10
 #define dip_switch_c 6
 #define dip_switch_b 7
 #define dip_switch_a 8
