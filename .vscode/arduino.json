@@ -1,7 +1,6 @@
 {
-    "sketch": "heater&cooler\\heater&cooler.ino",
-    "configuration": "cpu=atmega328old",
+    "sketch": "2024\\2024.ino",
+    "configuration": "cpu=atmega328",
     "board": "arduino:avr:nano",
-    "output": "output",
-    "port": "COM5"
+    "port": "COM9"
 }

@@ -5,6 +5,9 @@
 #include <printf.h>
 #include <SPI.h>
 
+
+
+
 #define temp_up_rc_button 17
 #define temp_down_rc_button 5
 #define ac_on_off_rc_button 16

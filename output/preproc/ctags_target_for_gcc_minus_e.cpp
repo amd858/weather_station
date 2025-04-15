@@ -1,15 +1,17 @@
-# 1 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\heater&cooler\\heater&cooler.ino"
-# 2 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\heater&cooler\\heater&cooler.ino" 2
+# 1 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\2024\\2024.ino"
+# 2 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\2024\\2024.ino" 2
+# 3 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\2024\\2024.ino" 2
+# 4 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\2024\\2024.ino" 2
+# 5 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\2024\\2024.ino" 2
+# 6 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\2024\\2024.ino" 2
+# 7 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\2024\\2024.ino" 2
+# 8 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\2024\\2024.ino" 2
+# 9 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\2024\\2024.ino" 2
+# 19 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\2024\\2024.ino"
+ClosedCube_HDC1080 hdc1080;
 
-# 4 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\heater&cooler\\heater&cooler.ino" 2
-# 5 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\heater&cooler\\heater&cooler.ino" 2
-# 6 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\heater&cooler\\heater&cooler.ino" 2
-# 7 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\heater&cooler\\heater&cooler.ino" 2
-# 8 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\heater&cooler\\heater&cooler.ino" 2
-# 9 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\heater&cooler\\heater&cooler.ino" 2
-# 22 "D:\\workspace\\ArduinoProjects\\weather station\\summer_17_12_21\\weather_Station_without_rf\\heater&cooler\\heater&cooler.ino"
 DHTesp dht;
-DFRobot_SHT20 sht20;
+// DFRobot_SHT20 sht20;
 LiquidCrystal_I2C lcd(0x27, 16, 4);
 const int KEY_UP_TIME = 250;
 const int KEY_DOWN_TIME = 50;
@@ -26,13 +28,21 @@ const long REPEAT_ACTION_INTERVAL = 600000;
 bool HEATER_MODE_SELECTOR;
 unsigned long repeatActionOldTime = 0;
 
+char POWER_OFF[] = "0000 006D 0072 0000 0076 003B 0016 0028 0014 0028 0016 000B 0012 000D 0014 000B 0014 0028 0016 000B 0012 000D 0014 0028 0014 0028 0016 000B 0012 002A 0014 000D 0012 000D 0014 0028 0014 0028 0014 000D 0014 0028 0014 0028 0014 000D 0012 000D 0014 0028 0014 000B 0014 000D 0012 000D 0012 002A 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 0028 0014 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 0028 0014 0028 0014 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 002A 0014 0028 0014 000D 0012 002A 0014 0028 0014 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 002A 0014 000D 0012 000D 0012 000D 0012 002A 0014 06C3 ";
+char COOLING_DISABLE[] = "0000 006D 0072 0000 0076 003B 0014 0028 0016 0028 0014 000D 0012 000D 0012 000D 0014 0028 0014 000B 0016 000B 0012 002A 0014 0028 0014 000D 0014 0026 0016 000B 0014 000B 0014 0028 0014 002A 0014 000B 0014 0028 0014 002A 0014 000B 0014 000B 0014 0028 0016 000B 0014 000B 0014 000B 0016 0026 0016 000B 0014 000B 0014 000B 0016 000B 0014 000B 0014 000B 0014 000B 0014 000B 0016 000B 0014 000B 0014 0014 000A 000B 0014 000B 0016 000B 0014 000B 0014 000B 0014 000B 0014 000D 0014 000B 0014 000B 0016 0026 0014 000B 0016 000B 0014 000B 0014 000B 0014 000B 0014 000D 0014 000B 0014 0028 0014 0028 0014 000D 0014 000B 0014 000B 0014 000B 0014 000B 0016 0026 0016 0028 0014 000B 0016 0026 0016 0028 0014 000B 0014 000D 0014 000B 0014 000B 0014 000B 0016 0009 0016 000B 0014 000B 0014 000B 0016 0009 0016 0009 0016 000B 0014 000B 0014 000B 0016 0009 0016 0009 0016 000B 0014 000B 0016 0009 0016 0009 0016 0009 0016 000B 0014 000B 0016 0009 0016 0009 0016 000B 0014 000B 0014 000B 0016 0009 0016 0009 0016 000B 0014 000B 0014 000B 0016 0009 0016 0009 0016 000B 0014 000B 0014 000B 0016 0009 0016 0009 0016 000B 0014 0026 0018 0009 0016 0009 0016 000B 0014 0026 0018 06C3 ";
+char COOLING_ENABLE[] = "0000 006D 0072 0000 0076 003D 0014 0028 0014 0028 0014 000D 0012 000D 0014 000B 0014 0028 0014 000D 0012 000D 0014 0028 0014 0028 0014 000D 0014 0028 0014 000D 0012 000D 0012 002A 0014 0028 0014 000D 0012 002A 0014 0028 0014 000D 0012 000D 0012 002A 0014 000B 0014 000D 0012 000D 0012 002A 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 0028 0014 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 0028 0014 0028 0014 000D 0014 000B 0014 000B 0014 000D 0012 000D 0012 002A 0014 0028 0014 000D 0012 002A 0014 0028 0014 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 002A 0014 000D 0012 000D 0012 000D 0012 002A 0014 06C3 ";
+char HEATER_DISABLE[] = "0000 006D 0072 0000 0076 003D 0014 0028 0014 002A 0012 000D 0014 000B 0014 000D 0012 002A 0012 000D 0014 000B 0014 0028 0014 002A 0014 000B 0014 0028 0014 000D 0012 000D 0014 0028 0014 0028 0014 000D 0014 0028 0014 0028 0014 000D 0012 000D 0014 0028 0014 000D 0012 000D 0012 000D 0014 0028 0014 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 0028 0014 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 0028 0014 002A 0014 000B 0014 000D 0012 000D 0012 000D 0012 002A 0014 0028 0014 002A 0012 000D 0014 0028 0014 002A 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 0028 0014 002A 0014 000B 0014 000D 0012 0028 0014 06C3 ";
+char HEATER_ENABLE[] = "0000 006D 0072 0000 0076 003B 0014 002A 0014 0028 0014 000D 0012 000D 0012 000D 0014 0028 0014 000D 0012 000D 0012 002A 0014 0028 0014 000D 0012 002A 0014 000B 0014 000D 0012 0028 0014 002A 0014 000D 0012 0028 0014 002A 0014 000B 0014 000D 0012 002A 0012 000D 0014 000B 0014 000D 0012 002A 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 0028 0014 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 002A 0014 0028 0014 000D 0012 000D 0014 000B 0014 000D 0012 0028 0014 002A 0014 0028 0014 000D 0012 002A 0014 0028 0014 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000B 0014 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 000D 0014 000B 0014 000D 0012 000D 0012 000D 0012 002A 0014 0028 0014 000D 0012 000D 0014 0028 0014 06C3 ";
+
+
+
 int bounce_count = 0;
 
 float Dip_Switch_Offset()
 {
-  int a_button = !digitalRead(8); // 0.5
-  int b_button = !digitalRead(7); // 1.0
-  int minus_button = !digitalRead(6);
+  int a_button = !digitalRead(9); // 0.5
+  int b_button = !digitalRead(10); // 1.0
+  int minus_button = !digitalRead(11);
 
   float result = (a_button * 0.5 + b_button * 1);
   if (minus_button)
@@ -110,82 +120,41 @@ String ac_state_lcd()
 
 void press_rc_button(int rc_button_pin, bool enable_led) // remoteKey
 {
-  if (enable_led)
-  {
-    digitalWrite(4, 0x1);
-    Serial.println("ir on");
-    delay(10);
-  }
-  digitalWrite(rc_button_pin, 0x1);
-  delay(KEY_DOWN_TIME);
-  digitalWrite(rc_button_pin, 0x0);
-  delay(KEY_UP_TIME);
-  if (enable_led)
-  {
-    digitalWrite(4, 0x0);
-  }
+
 }
 
 void ac_on_sensor_fault()
 {
 
-  for (int i = 0; i < 30; i++)
-  {
-    press_rc_button(17, false);
-  }
 
-  for (int i = 0; i < 2; i++)
-  {
-    press_rc_button(5, false);
-  }
-  press_rc_button(5, true);
 }
 void heater_on_sensor_fault()
 {
 
-  for (int i = 0; i < 16; i++)
-  {
-    press_rc_button(5, false);
-  }
-  for (int i = 0; i < 1; i++)
-  {
-    press_rc_button(17, false);
-  }
-  press_rc_button(17, true);
+
+
 }
 
 void heating_enable()
 {
-  for (int i = 0; i < 16; i++)
-  {
-    press_rc_button(5, false);
-  }
-  for (int i = 0; i < 3; i++)
-  {
-    press_rc_button(17, false);
-  }
-  press_rc_button(17, true);
+IrSender.sendPronto(HEATER_DISABLE);
+
 }
 void heating_disable()
 {
-  for (int i = 0; i < 16; i++) // steps 16
-  {
-    press_rc_button(5, false);
-  }
-  press_rc_button(5, true);
+IrSender.sendPronto(HEATER_DISABLE);
 }
 
 void ac_ir_command_repeat()
 {
-  press_rc_button(17, false);
-  press_rc_button(5, true);
+
 }
 float Heater_Dip_Switch_Offset()
 {
-  int a_button = !digitalRead(8); // 0.5
-  int b_button = !digitalRead(7); // 1.0
-  int c_button = !digitalRead(6); // 2.0
-  int minus_button = !digitalRead(3);
+  int a_button = !digitalRead(9); // 0.5
+  int b_button = !digitalRead(10); // 1.0
+  int c_button = !digitalRead(11); // 2.0
+  int minus_button = !digitalRead(12);
   float result = (a_button * 0.5 + b_button * 1 + c_button * 2);
   if (minus_button)
   {
@@ -195,38 +164,28 @@ float Heater_Dip_Switch_Offset()
 }
 void ac_cooling_enable()
 {
-  for (int i = 0; i < TEMP_UP_STEPS; i++) // steps = 16
-  {
-    press_rc_button(17, false);
-  }
+IrSender.sendPronto(COOLING_ENABLE);
 
-  for (int i = 0; i < temp_down_steps; i++) // steps 5
-  {
-    press_rc_button(5, false);
-  }
-  press_rc_button(5, true);
 }
 void ac_cooling_disable()
 {
-  for (int i = 0; i < TEMP_UP_STEPS; i++) // step =16
-  {
-    press_rc_button(17, false);
-  }
-  press_rc_button(17, true);
+IrSender.sendPronto(COOLING_DISABLE);
+
 }
 void ac_power_toggle()
 {
-  press_rc_button(16, true);
+IrSender.sendPronto(POWER_OFF);
+
 }
 
 void humidifier_on()
 {
-  digitalWrite(14, 0x1);
+
 }
 
 void humidifier_off()
 {
-  digitalWrite(14, 0x0);
+
 }
 String repeat_action_remaining_time_string_get()
 {
@@ -240,34 +199,25 @@ void setup()
 {
   Serial.begin(115200);
   printf_begin();
-  sht20.initSHT20(); // Init SHT20 Sensor
+  hdc1080.begin(0x40);
+  IrSender.begin();
   delay(300);
-  sht20.checkSHT20(); // Check SHT20 Sensor
-  pinMode(17, 0x1);
-  pinMode(5, 0x1);
-  pinMode(16, 0x1);
-  pinMode(14, 0x1);
-  pinMode(4, 0x1);
-  pinMode(3, 0x0);
-  pinMode(6, 0x0);
-  pinMode(7, 0x0);
-  pinMode(8, 0x0);
-  pinMode(9, 0x0);
-  pinMode(11, 0x0);
+  pinMode(12, 0x2);
+  pinMode(11, 0x2);
+  pinMode(10, 0x2);
+  pinMode(9, 0x2);
+  pinMode(8, 0x2);
+  pinMode(7, 0x2);
 
-  // Serial.println("     WELCOME    ");
-  // Serial.println(!digitalRead(ac_disabled_pin));
-  delay(100);
-  HEATER_MODE_SELECTOR = digitalRead(9);
   delay(100);
 
   lcd.init();
   lcd.print("     WELCOME    ");
   Serial.println("     WELCOME    ");
-  Serial.println(!digitalRead(11));
-  HEATER_MODE_SELECTOR = digitalRead(9);
+  Serial.println(!digitalRead(7));
+  HEATER_MODE_SELECTOR = digitalRead(8);
   lcd.setCursor(0, 1);
-  if (!digitalRead(11))
+  if (digitalRead(7))
   {
     lcd.print("indoor is off");
     // Serial.println("     bisable    ");
@@ -743,8 +693,8 @@ void loop()
   static float min_hidx = 0;
   static float dip_switch_offset = 0;
   static bool reading_error = false;
-  room_temp = sht20.readTemperature(); // Read Temperature
-  room_humd = sht20.readHumidity(); // Read Humidity
+  room_temp = hdc1080.readTemperature(); // Read Temperature
+  room_humd = hdc1080.readHumidity(); // Read Humidity
   if ((room_temp > 10 && room_temp < 60) && (room_humd > 20 && room_humd < 80))
   {
     room_hidx = dht.computeHeatIndex(room_temp, room_humd, false);
@@ -762,7 +712,7 @@ void loop()
     reading_error = true;
   }
 
-  bool ac_on_button = !digitalRead(11);
+  bool ac_on_button = digitalRead(7);
   float min_temp = 0;
   float max_temp = 0;
   float disier_hidx = 0;

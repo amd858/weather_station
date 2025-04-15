@@ -18,13 +18,12 @@
             "includePath": [
                 "C:\\Users\\5491\\AppData\\Local\\arduino15\\packages\\arduino\\hardware\\avr\\1.8.6\\cores\\arduino",
                 "C:\\Users\\5491\\AppData\\Local\\arduino15\\packages\\arduino\\hardware\\avr\\1.8.6\\variants\\eightanaloginputs",
-                "C:\\Users\\5491\\Documents\\Arduino\\libraries\\ClosedCube_HDC1080\\src",
+                "C:\\Users\\5491\\Documents\\Arduino\\libraries\\ClosedCube_HDC1080_Arduino-master\\src",
                 "C:\\Users\\5491\\Documents\\Arduino\\libraries\\DHT_sensor_library_for_ESPx",
                 "C:\\Users\\5491\\AppData\\Local\\arduino15\\packages\\arduino\\hardware\\avr\\1.8.6\\libraries\\Wire\\src",
-                "C:\\Users\\5491\\Documents\\Arduino\\libraries\\DFRobot_SHT20",
                 "C:\\Users\\5491\\Documents\\Arduino\\libraries\\LiquidCrystal_I2C",
-                "C:\\Users\\5491\\Documents\\Arduino\\libraries\\RF24",
                 "C:\\Users\\5491\\AppData\\Local\\arduino15\\packages\\arduino\\hardware\\avr\\1.8.6\\libraries\\SPI\\src",
+                "C:\\Users\\5491\\Documents\\Arduino\\libraries\\IRremote\\src",
                 "c:\\users\\5491\\appdata\\local\\arduino15\\packages\\arduino\\tools\\avr-gcc\\7.3.0-atmel3.6.1-arduino7\\lib\\gcc\\avr\\7.3.0\\include",
                 "c:\\users\\5491\\appdata\\local\\arduino15\\packages\\arduino\\tools\\avr-gcc\\7.3.0-atmel3.6.1-arduino7\\lib\\gcc\\avr\\7.3.0\\include-fixed",
                 "c:\\users\\5491\\appdata\\local\\arduino15\\packages\\arduino\\tools\\avr-gcc\\7.3.0-atmel3.6.1-arduino7\\avr\\include"
